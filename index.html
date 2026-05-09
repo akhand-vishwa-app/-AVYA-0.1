@@ -1,182 +1,149 @@
-<!-- Niche diye gaye code ko copy karke save karein -->
 <!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akhand Vishwa Yuva Archana</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        :root {
-            --primary-color: #800000; /* Deep Maroon */
-            --accent-color: #FFD700; /* Gold */
-            --bg-light: #fff5e6;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            background-color: var(--bg-light);
-            position: relative;
-        }
-
-        /* Background Watermark */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 70%; height: 70%;
-            background: url('https://kommodo.ai/i/kmfusoIlxYwsqPrF7fXc') no-repeat center;
-            background-size: contain;
-            opacity: 0.08;
-            z-index: -1;
-        }
-
-        .container {
-            max-width: 500px;
-            margin: 20px auto;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
-            border: 2px solid var(--primary-color);
-        }
-
-        .party-name {
-            text-align: center;
-            color: var(--primary-color);
-            font-size: 28px;
-            font-weight: bold;
-            margin: 10px 0;
-            text-shadow: 1px 1px 2px #ccc;
-        }
-
-        .logo-header img {
-            width: 100px; display: block; margin: 0 auto;
-        }
-
-        input, button {
-            width: 100%; padding: 12px; margin: 8px 0;
-            border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;
-        }
-
-        button {
-            background: var(--primary-color); color: white;
-            font-weight: bold; cursor: pointer; border: none;
-        }
-
-        .id-card {
-            width: 100%; background: #fff; border: 3px solid var(--primary-color);
-            border-radius: 12px; padding: 15px; position: relative; overflow: hidden;
-        }
-
-        /* Card Centre Logo */
-        .id-card::after {
-            content: "";
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 150px; height: 150px;
-            background: url('https://kommodo.ai/i/kmfusoIlxYwsqPrF7fXc') no-repeat center;
-            background-size: contain;
-            opacity: 0.15;
-        }
-
-        .card-photo {
-            width: 90px; height: 110px; border: 2px solid var(--primary-color);
-            object-fit: cover; margin-bottom: 10px;
-        }
-
-        .serial-tag {
-            background: var(--primary-color); color: white;
-            padding: 5px; text-align: center; font-weight: bold; border-radius: 5px;
-        }
-
-        .hidden { display: none; }
+        :root { --primary: #004a99; --accent: #FFD700; --bg: #f0f4f8; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background: var(--bg); position: relative; }
         
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background: var(--primary-color); color: white; }
-        .btn-remove { background: #d32f2f; padding: 5px; font-size: 10px; }
+        body::before {
+            content: ""; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80%; height: 80%; background: url('https://input-re-backend.s3.us-west-2.amazonaws.com/679a0b162608466e8f49557b4457e4e1.png') no-repeat center;
+            background-size: contain; opacity: 0.05; z-index: -1; pointer-events: none;
+        }
+
+        .container { max-width: 500px; margin: 20px auto; background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border-top: 5px solid var(--primary); }
+        .party-name { text-align: center; color: var(--primary); font-size: 28px; font-weight: bold; margin: 15px 0; line-height: 1.2; }
+        .logo-header img { width: 120px; display: block; margin: 0 auto; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        input, button, textarea { width: 100%; padding: 14px; margin: 10px 0; border-radius: 10px; border: 1px solid #ddd; box-sizing: border-box; font-size: 16px; }
+        button { background: var(--primary); color: white; font-weight: bold; cursor: pointer; border: none; transition: 0.3s; }
+        button:hover { background: #003366; transform: translateY(-2px); }
+
+        #downloadArea { padding: 10px; background: transparent; }
+        .id-card { 
+            width: 100%; background: #fff; border: 2px solid var(--primary); border-radius: 15px; 
+            padding: 20px; position: relative; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .id-card::after {
+            content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 200px; height: 200px; background: url('https://input-re-backend.s3.us-west-2.amazonaws.com/679a0b162608466e8f49557b4457e4e1.png') no-repeat center;
+            background-size: contain; opacity: 0.12; z-index: 0;
+        }
+        .card-content { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; }
+        .card-photo { width: 110px; height: 140px; border: 3px solid var(--primary); object-fit: cover; border-radius: 8px; }
+        .serial-tag { background: var(--primary); color: white; padding: 10px; text-align: center; font-weight: bold; border-radius: 8px; margin-top: 15px; font-size: 20px; letter-spacing: 1px; }
+
+        .notice-board { background: #fff9c4; border-left: 6px solid #fbc02d; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .notice-line { margin-bottom: 8px; font-size: 15px; color: #333; font-weight: 500; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 4px; }
+        
+        .hidden { display: none; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 15px; background: white; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: left; }
+        th { background: var(--primary); color: white; }
+        .btn-del { background: #ff5252; color: white; padding: 6px 10px; border-radius: 5px; cursor: pointer; border:none; }
+        
+        .admin-section { background:#f5f5f5; padding:20px; border-radius:15px; margin-bottom:20px; border: 1px solid #e0e0e0; }
     </style>
 </head>
 <body>
 
     <!-- REGISTRATION -->
     <div id="regPage" class="container">
-        <div class="logo-header"><img src="https://kommodo.ai/i/kmfusoIlxYwsqPrF7fXc"></div>
+        <div class="logo-header"><img src="https://input-re-backend.s3.us-west-2.amazonaws.com/679a0b162608466e8f49557b4457e4e1.png"></div>
         <div class="party-name">अखण्ड विश्व युवा अर्चना</div>
-        <h3 align="center">सदस्यता पंजीकरण</h3>
-        
-        <label>अपनी फोटो चुनें:</label>
+        <h3 align="center" style="color:#555;">सदस्यता पंजीकरण</h3>
         <input type="file" id="uPhoto" accept="image/*">
-        <input type="text" id="uName" placeholder="पूरा नाम">
+        <input type="text" id="uName" placeholder="आपका पूरा नाम">
         <input type="text" id="uFather" placeholder="पिता का नाम">
         <input type="email" id="uEmail" placeholder="ईमेल आईडी">
         <input type="tel" id="uPhone" placeholder="मोबाइल नंबर">
-        <input type="text" id="uLoc" placeholder="स्थान/गाँव">
-        <button onclick="register()">Join Now</button>
-        <p align="center">Registered? <a href="#" onclick="showPage('loginPage')">Login</a></p>
-        <button style="background: #444;" onclick="showPage('adminLogin')">Admin Login</button>
-    </div>
-
-    <!-- LOGIN -->
-    <div id="loginPage" class="container hidden">
-        <div class="party-name">अखण्ड विश्व युवा अर्चना</div>
-        <input type="email" id="lEmail" placeholder="Enter Email">
-        <button onclick="login()">Login</button>
-        <button style="background:#888;" onclick="showPage('regPage')">Back</button>
+        <input type="text" id="uLoc" placeholder="गाँव / शहर / जिला">
+        <button onclick="register()">सदस्य बनें</button>
+        <p align="center">पहले से सदस्य हैं? <a href="#" onclick="showPage('loginPage')">Log In</a></p>
+        <button style="background: #455a64; margin-top: 10px;" onclick="showPage('adminLogin')">Admin Panel</button>
     </div>
 
     <!-- DASHBOARD -->
     <div id="dashPage" class="container hidden">
-        <div class="party-name" style="font-size: 20px;">अखण्ड विश्व युवा अर्चना</div>
-        <div id="noticeDisplay" style="background:#fff3cd; padding:10px; border-radius:5px; margin-bottom:10px;"></div>
-        
-        <div class="id-card">
-            <center>
-                <img id="cardImg" class="card-photo">
-                <div style="font-weight:bold; color:var(--primary-color); margin-bottom:10px;">MEMBERSHIP CARD</div>
-            </center>
-            <div style="font-size:14px; position:relative; z-index:1;">
-                <b>Name:</b> <span id="cName"></span><br>
-                <b>Father:</b> <span id="cFather"></span><br>
-                <b>Location:</b> <span id="cLoc"></span>
+        <div class="party-name">अखण्ड विश्व युवा अर्चना</div>
+        <div class="notice-board" id="memberNotice"></div>
+        <div id="downloadArea">
+            <div class="id-card">
+                <div class="card-content">
+                    <img id="cardImg" class="card-photo">
+                    <div style="font-size:16px; color: #222;">
+                        <div style="color:var(--primary); font-weight:bold; margin-bottom:8px; font-size:20px;">IDENTITY CARD</div>
+                        <br><b>नाम:</b> <span id="cName"></span>
+                        <br><b>पिता:</b> <span id="cFather"></span>
+                        <br><b>स्थान:</b> <span id="cLoc"></span>
+                    </div>
+                </div>
+                <div class="serial-tag" id="cSerial"></div>
             </div>
-            <div class="serial-tag" id="cSerial" style="margin-top:10px;"></div>
         </div>
-        <button style="margin-top:20px; background:#666;" onclick="location.reload()">Logout</button>
-    </div>
-
-    <!-- ADMIN LOGIN -->
-    <div id="adminLogin" class="container hidden">
-        <h2>Admin Access</h2>
-        <input type="text" id="admUser" placeholder="Username">
-        <input type="password" id="admPass" placeholder="Password">
-        <button onclick="admCheck()">Login Admin</button>
+        <button style="background: #388e3c; margin-top:20px;" onclick="downloadCard()">Download Card</button>
+        <button style="background: #757575;" onclick="location.reload()">Logout</button>
     </div>
 
     <!-- ADMIN PANEL -->
-    <div id="adminPanel" class="container hidden" style="max-width: 90%; overflow-x: auto;">
-        <h2>Master Control Panel</h2>
-        <textarea id="newNotice" placeholder="Write notice for members..."></textarea>
-        <button onclick="setNotice()">Update Notice</button>
+    <div id="adminPanel" class="container hidden" style="max-width: 95%;">
+        <div class="party-name">Master Control Panel</div>
+        
+        <!-- Notice Board -->
+        <div class="admin-section">
+            <h4 style="margin-top:0;">Notice Board (6 Point Update)</h4>
+            <input type="text" class="nLine" placeholder="Notice Line 1">
+            <input type="text" class="nLine" placeholder="Notice Line 2">
+            <input type="text" class="nLine" placeholder="Notice Line 3">
+            <input type="text" class="nLine" placeholder="Notice Line 4">
+            <input type="text" class="nLine" placeholder="Notice Line 5">
+            <input type="text" class="nLine" placeholder="Notice Line 6">
+            <button onclick="saveNotices()" style="background:#fb8c00;">Update Notices</button>
+        </div>
+
+        <!-- Password Reset Section -->
+        <div class="admin-section" style="border-left: 5px solid #d32f2f;">
+            <h4 style="margin-top:0; color:#d32f2f;">Change Admin Password</h4>
+            <input type="password" id="currPass" placeholder="Current Password">
+            <input type="password" id="newPass" placeholder="New Password">
+            <button onclick="resetAdminPassword()" style="background:#d32f2f;">Reset Password</button>
+        </div>
+
         <hr>
-        <h3>All Members List</h3>
-        <table id="mTable">
-            <thead>
-                <tr>
-                    <th>Photo</th><th>Serial</th><th>Name</th><th>Phone</th><th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="mList"></tbody>
-        </table>
-        <button onclick="location.reload()">Logout</button>
+        <h3>Registered Members</h3>
+        <div style="overflow-x:auto;">
+            <table id="mTable">
+                <thead><tr><th>Photo</th><th>ID Number</th><th>Name</th><th>Phone</th><th>Remove</th></tr></thead>
+                <tbody id="mList"></tbody>
+            </table>
+        </div>
+        <button onclick="location.reload()" style="margin-top:20px;">Logout Admin</button>
+    </div>
+
+    <!-- LOGIN PAGES -->
+    <div id="loginPage" class="container hidden">
+        <div class="party-name">अखण्ड विश्व युवा अर्चना</div>
+        <input type="email" id="lEmail" placeholder="Enter Registered Email">
+        <button onclick="login()">Login</button>
+        <button style="background:#9e9e9e;" onclick="showPage('regPage')">Cancel</button>
+    </div>
+
+    <div id="adminLogin" class="container hidden">
+        <div class="party-name">Security Check</div>
+        <input type="text" id="admUser" placeholder="Username">
+        <input type="password" id="admPass" placeholder="Password">
+        <button onclick="admCheck()">Enter Admin Panel</button>
+        <button style="background:#9e9e9e;" onclick="showPage('regPage')">Back</button>
     </div>
 
     <script>
         let members = JSON.parse(localStorage.getItem('avya_members')) || [];
-        let notice = localStorage.getItem('avya_notice') || "Welcome to AVYA!";
+        let notices = JSON.parse(localStorage.getItem('avya_notices')) || ["आपका स्वागत है!"];
+        let adminPass = localStorage.getItem('avya_admin_pass') || "admin@123";
 
         function showPage(id) {
             document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
@@ -185,30 +152,22 @@
 
         async function register() {
             const email = document.getElementById('uEmail').value;
-            const phone = document.getElementById('uPhone').value;
             const photoFile = document.getElementById('uPhoto').files[0];
-
-            if(members.find(m => m.email === email || m.phone === phone)) {
-                alert("Email ya Phone pehle se registered hai!"); return;
-            }
-            if(!photoFile) { alert("Photo upload karein!"); return; }
-
+            if(!photoFile || !email) { alert("Details missing!"); return; }
             const reader = new FileReader();
             reader.readAsDataURL(photoFile);
             reader.onload = () => {
-                const serial = "AVYA" + (members.length + 1).toString().padStart(8, '0');
-                const newMember = {
-                    serial,
+                const serialNum = (members.length + 1).toString().padStart(6, '0');
+                members.push({
+                    serial: "AVYA-" + serialNum,
                     name: document.getElementById('uName').value,
                     father: document.getElementById('uFather').value,
-                    email, phone,
+                    email, phone: document.getElementById('uPhone').value,
                     loc: document.getElementById('uLoc').value,
                     photo: reader.result
-                };
-                members.push(newMember);
+                });
                 localStorage.setItem('avya_members', JSON.stringify(members));
-                alert("Registered! Serial: " + serial);
-                location.reload();
+                alert("Registered!"); location.reload();
             };
         }
 
@@ -220,44 +179,67 @@
                 document.getElementById('cLoc').innerText = m.loc;
                 document.getElementById('cSerial').innerText = m.serial;
                 document.getElementById('cardImg').src = m.photo;
-                document.getElementById('noticeDisplay').innerText = notice;
+                const nb = document.getElementById('memberNotice');
+                nb.innerHTML = "<b>महत्वपूर्ण सूचनाएं:</b><br>";
+                notices.forEach(line => { if(line.trim()) nb.innerHTML += `<div class="notice-line">➔ ${line}</div>`; });
                 showPage('dashPage');
-            } else { alert("User not found!"); }
+            } else { alert("Not found!"); }
+        }
+
+        function downloadCard() {
+            html2canvas(document.getElementById('downloadArea'), { useCORS: true, scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'AVYA_Card.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
         }
 
         function admCheck() {
-            if(document.getElementById('admUser').value === "NB200209" && document.getElementById('admPass').value === "admin@123") {
+            if(document.getElementById('admUser').value === "NB200209" && document.getElementById('admPass').value === adminPass) {
                 loadAdmin(); showPage('adminPanel');
-            } else { alert("Invalid!"); }
+            } else { alert("Invalid Credentials!"); }
+        }
+
+        function resetAdminPassword() {
+            const current = document.getElementById('currPass').value;
+            const newVal = document.getElementById('newPass').value;
+            if(current === adminPass) {
+                if(newVal.length < 4) { alert("Naya password kam se kam 4 characters ka ho!"); return; }
+                adminPass = newVal;
+                localStorage.setItem('avya_admin_pass', newVal);
+                alert("Password successfully change ho gaya hai!");
+                document.getElementById('currPass').value = "";
+                document.getElementById('newPass').value = "";
+            } else {
+                alert("Current Password galat hai!");
+            }
+        }
+
+        function saveNotices() {
+            const lines = Array.from(document.querySelectorAll('.nLine')).map(i => i.value);
+            localStorage.setItem('avya_notices', JSON.stringify(lines));
+            notices = lines;
+            alert("Notices Updated!");
         }
 
         function loadAdmin() {
             const list = document.getElementById('mList');
             list.innerHTML = "";
-            members.forEach((m, index) => {
+            members.forEach((m, i) => {
                 list.innerHTML += `<tr>
-                    <td><img src="${m.photo}" width="40"></td>
-                    <td>${m.serial}</td>
+                    <td><img src="${m.photo}" width="40" height="50" style="object-fit:cover;"></td>
+                    <td><b>${m.serial}</b></td>
                     <td>${m.name}</td>
                     <td>${m.phone}</td>
-                    <td><button class="btn-remove" onclick="removeMember(${index})">Remove</button></td>
+                    <td><button class="btn-del" onclick="removeM(${i})">Remove</button></td>
                 </tr>`;
             });
+            const inputs = document.querySelectorAll('.nLine');
+            notices.forEach((line, i) => { if(inputs[i]) inputs[i].value = line; });
         }
 
-        function removeMember(index) {
-            if(confirm("Kya aap is member ko nikalna chahte hain?")) {
-                members.splice(index, 1);
-                localStorage.setItem('avya_members', JSON.stringify(members));
-                loadAdmin();
-            }
-        }
-
-        function setNotice() {
-            notice = document.getElementById('newNotice').value;
-            localStorage.setItem('avya_notice', notice);
-            alert("Notice Updated!");
-        }
+        function removeM(i) { if(confirm("Remove member?")) { members.splice(i, 1); localStorage.setItem('avya_members', JSON.stringify(members)); loadAdmin(); } }
     </script>
 </body>
 </html>
